@@ -1,0 +1,271 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #100b20;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+nav {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 2px;
+  z-index: 2;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 20px;
+  background: radial-gradient(circle, #56315f, #100b20 70%);
+  position: relative;
+}
+
+.hero-content {
+  animation: fadeUp 1.2s ease;
+}
+
+.tag {
+  color: #ff9fc9;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(65px, 12vw, 115px);
+  line-height: 1;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, white, #ff91c5, #b9a0ff);
+  color: transparent;
+  background-clip: text;
+  animation: zoomIn 1.4s ease;
+}
+
+.intro {
+  max-width: 550px;
+  line-height: 1.9;
+  color: #e5d5e8;
+  margin: auto;
+}
+
+button {
+  border: none;
+  padding: 15px 28px;
+  border-radius: 40px;
+  background: linear-gradient(90deg, #ff9fc9, #c3a5ff);
+  color: #241027;
+  font-weight: 700;
+  margin-top: 30px;
+  cursor: pointer;
+  transition: .4s;
+}
+
+button:hover {
+  transform: translateY(-6px) scale(1.06);
+  box-shadow: 0 10px 35px #ff91c577;
+}
+
+.scroll-text {
+  position: absolute;
+  bottom: 25px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #ff9fc9;
+}
+
+.birthday-message {
+  padding: 110px 20px;
+  text-align: center;
+  background: #171025;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 6vw, 52px);
+  margin-bottom: 25px;
+}
+
+.birthday-message > p:not(.tag) {
+  max-width: 650px;
+  margin: auto;
+  color: #d9cddd;
+  line-height: 2;
+}
+
+.cake {
+  font-size: 100px;
+  margin: 40px 0 10px;
+  animation: bounce 2s infinite;
+}
+
+.memories {
+  padding: 110px 7%;
+  text-align: center;
+  background: linear-gradient(180deg, #100b20, #291637);
+}
+
+.gallery-subtitle {
+  color: #d9cddd;
+  margin-bottom: 50px;
+}
+
+.photo-gallery {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.person {
+  padding: 15px;
+  border-radius: 22px;
+  background: #ffffff0d;
+  border: 1px solid #ffffff25;
+  transition: .5s;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.person.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.person:hover {
+  transform: translateY(-12px) scale(1.03);
+  border-color: #ff91c5;
+  box-shadow: 0 15px 35px #ff91c533;
+}
+
+.person img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 16px;
+  transition: .5s;
+}
+
+.person:hover img {
+  transform: scale(.97);
+}
+
+.person h3 {
+  font-size: 22px;
+  margin: 18px 0 5px;
+  color: #ffb4d3;
+}
+
+.person p {
+  font-size: 13px;
+  color: #d9cddd;
+}
+
+.final-section {
+  padding: 110px 20px;
+  text-align: center;
+  background: radial-gradient(circle, #51305e, #171025);
+}
+
+.final-section > p:not(.tag) {
+  color: #e5d5e8;
+  max-width: 600px;
+  margin: auto;
+  line-height: 2;
+}
+
+.final-section h3 {
+  margin-top: 30px;
+  color: #ff9fc9;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  font-size: 11px;
+  color: #a99ab5;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@media(max-width:750px) {
+  .photo-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .person img {
+    height: 210px;
+  }
+}
+
+@media(max-width:480px) {
+  .photo-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .person img {
+    height: 300px;
+  }
+
+  nav {
+    font-size: 9px;
+  }
+}
